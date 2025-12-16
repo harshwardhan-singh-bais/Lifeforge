@@ -19,9 +19,11 @@ import CTABanner from "@/components/sections/CTABanner";
 import Footer from "@/components/layout/Footer";
 import LatestFeatures from "@/components/sections/LatestFeatures";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 export default function Home() {
   const [showModal, setShowModal] = useState(false);
+  const router = useRouter();
 
   return (
     <main className="relative min-h-screen bg-background text-foreground overflow-x-hidden">
@@ -54,7 +56,7 @@ export default function Home() {
             />
           </p>
           <div className="flex gap-4 justify-center flex-wrap">
-            <TerminalButton size="xl">
+            <TerminalButton size="xl" onClick={() => router.push('/home')}>
               INITIALIZE SYSTEM
             </TerminalButton>
             <Button 
