@@ -1,5 +1,5 @@
 from pydantic_settings import BaseSettings
-from typing import List
+from typing import List, Optional
 
 class Settings(BaseSettings):
     # App
@@ -14,12 +14,13 @@ class Settings(BaseSettings):
         "https://your-production-domain.com",
     ]
     
-    # Database
-    DATABASE_URL: str
+    # Database (optional for development)
+    DATABASE_URL: Optional[str] = "sqlite:///./lifeforge.db"
     
-    # Clerk
-    CLERK_SECRET_KEY: str
-    CLERK_PUBLISHABLE_KEY: str
+    # Auth (to be implemented later)
+    JWT_SECRET_KEY: str = "dev-secret-key-change-in-production"
+    JWT_ALGORITHM: str = "HS256"
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
     
     # AI (optional)
     OPENAI_API_KEY: str = ""
